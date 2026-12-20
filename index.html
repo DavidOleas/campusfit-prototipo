@@ -1014,9 +1014,10 @@ body.modal-open{overflow:hidden}
     overlay.classList.add('show');
     overlay.setAttribute('aria-hidden','false');
     document.body.classList.add('modal-open');
-    // focus: al botón de confirmar (o al primer elemento enfocable)
+    // focus: en acciones destructivas se prioriza la opción segura (cancelar/volver);
+    // en el resto, el botón de confirmar. Si no existen, el primer elemento enfocable.
     const focusable = overlay.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
-    const preferred = q('#modal-confirm-btn', overlay) || focusable[0];
+    const preferred = (config.danger ? q('#modal-cancel-btn', overlay) : q('#modal-confirm-btn', overlay)) || focusable[0];
     if(preferred) preferred.focus();
   }
   function closeModal(){
@@ -1092,6 +1093,7 @@ body.modal-open{overflow:hidden}
     openModal({
       eyebrow: 'Cancelar reserva',
       title: '¿Cancelar esta reserva?',
+      danger: true,
       iconClass: 'red',
       icon: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 8v5M12 16h.01"/><path d="M10.3 4.5l-7.4 12.8A2 2 0 0 0 4.6 20h14.8a2 2 0 0 0 1.7-2.7l-7.4-12.8a2 2 0 0 0-3.4 0Z"/></svg>',
       body: `
@@ -1251,6 +1253,7 @@ body.modal-open{overflow:hidden}
         openModal({
           eyebrow: 'Datos de demostración',
           title: '¿Reiniciar la demo?',
+          danger: true,
           iconClass: 'amber',
           icon: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>',
           body: '<p>Se restaurarán las reservas, los cupos y las notificaciones iniciales. Los cambios que hiciste en este navegador se perderán.</p>',
